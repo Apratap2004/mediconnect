@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Login')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="auth-wrap">
+    <div class="card-soft auth-card">
+        <div class="text-center mb-4">
+            <img class="auth-logo mb-2" th:src="@{/img/logo.svg}" alt="">
+            <h3 class="page-title mb-1">Welcome back</h3>
+            <div class="page-sub">Sign in to your MediConnect account</div>
+        </div>
+        <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
+        <form th:action="@{/login}" method="post">
+            <label class="form-label fw-semibold" for="email">Email</label>
+            <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" required>
+            <label class="form-label fw-semibold" for="password">Password</label>
+            <input class="form-control mb-2" id="password" type="password" name="password" placeholder="Your password" required>
+            <div class="text-end mb-3"><a class="small" th:href="@{/forgot}">Forgot password?</a></div>
+            <button class="btn btn-brand w-100 py-2">Login</button>
+        </form>
+        <div class="text-center mt-3 small">New here? <a th:href="@{/register}">Create an account</a></div>
+    </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

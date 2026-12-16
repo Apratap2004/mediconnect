@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Doctor schedule')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <div class="alert alert-warning" th:if="${doctor == null}">
+        This account is not linked to a doctor profile yet. Please contact the administrator.
+    </div>
+    <th:block th:if="${doctor != null}">
+        <div class="mb-4">
+            <h2 class="page-title mb-0" th:text="'Welcome, ' + ${doctor.name}">Welcome</h2>
+            <div class="page-sub" th:text="${doctor.specialization}">Specialization</div>
+        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card-soft stat-card"><div class="stat-icon bg-grad-teal"><i class="bi bi-sun"></i></div>
+                    <div><div class="stat-value" th:text="${todayCount}">0</div><div class="stat-label">Today</div></div></div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="card-soft stat-card"><div class="stat-icon bg-grad-amber"><i class="bi bi-hourglass-split"></i></div>
+                    <div><div class="stat-value" th:text="${pendingCount}">0</div><div class="stat-label">Waiting for approval</div></div></div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="card-soft stat-card"><div class="stat-icon bg-grad-blue"><i class="bi bi-check2-all"></i></div>
+                    <div><div class="stat-value" th:text="${completedCount}">0</div><div class="stat-label">Completed</div></div></div>
+            </div>
+        </div>
+        <div class="card-soft overflow-hidden">
+            <div class="p-3"><h5 class="fw-bold mb-0">Appointments</h5></div>
+            <div class="table-responsive">
+                <table class="table table-modern">
+                    <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="r : ${list}">
+                        <td class="fw-semibold" th:text="${r.patientName}"></td>
+                        <td th:text="${r.date}"></td>
+                        <td th:text="${r.slot}"></td>
+                        <td><span class="badge" th:classappend="${r.badgeClass}" th:text="${r.status}"></span></td>
+                        <td class="text-nowrap">
+                            <a class="btn btn-sm btn-outline-secondary" th:href="@{/doctor/patients/{pid}/records(pid=${r.patientId})}">Records</a>
+                            <form class="d-inline" th:each="s : ${r.nextActions}"
+                                  th:action="@{/doctor/appointments/{id}/status(id=${r.id})}" method="post">
+                                <input type="hidden" name="status" th:value="${s}">
+                                <button class="btn btn-sm"
+                                        th:classappend="${s == 'CANCELLED'} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                        th:text="${s == 'APPROVED'} ? 'Approve' : (${s == 'COMPLETED'} ? 'Complete' : 'Cancel')"></button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(list)}">
+                        <td colspan="5" class="text-center text-muted py-4">No appointments yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </th:block>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

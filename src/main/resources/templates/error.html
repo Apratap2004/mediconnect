@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Oops')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-5 text-center">
+    <div class="display-1 fw-bold text-muted" th:text="${status}">404</div>
+    <h3 class="fw-bold mt-2"
+        th:text="${status == 403} ? 'You do not have access to this page'
+                 : (${status == 404} ? 'Page not found' : 'Something went wrong')">Page not found</h3>
+    <p class="text-muted">Please check the address or go back to the home page.</p>
+    <a class="btn btn-brand" th:href="@{/}"><i class="bi bi-house me-1"></i>Go home</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

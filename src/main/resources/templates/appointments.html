@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My appointments')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h2 class="page-title mb-0">My appointments</h2>
+            <div class="page-sub">Track and manage your bookings.</div>
+        </div>
+        <a class="btn btn-brand" th:href="@{/appointments/book}"><i class="bi bi-calendar-plus me-1"></i>Book new</a>
+    </div>
+    <div class="alert alert-success" th:if="${booked}"><i class="bi bi-check-circle me-1"></i>Appointment booked successfully. The doctor will confirm it soon.</div>
+
+    <div class="card-soft overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${list}">
+                    <td><div class="fw-semibold" th:text="${r.doctorName}"></div>
+                        <div class="small text-muted" th:text="${r.specialization}"></div></td>
+                    <td th:text="${r.date}"></td>
+                    <td th:text="${r.slot}"></td>
+                    <td><span class="badge" th:classappend="${r.badgeClass}" th:text="${r.status}"></span></td>
+                    <td class="text-end">
+                        <form th:if="${r.cancellable}" th:action="@{/appointments/{id}/cancel(id=${r.id})}" method="post">
+                            <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(list)}">
+                    <td colspan="5" class="text-center text-muted py-4">No appointments yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

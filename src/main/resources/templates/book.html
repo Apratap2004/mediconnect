@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Book appointment')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h2 class="page-title">Book an appointment</h2>
+            <div class="page-sub mb-4">Choose a doctor, a date and a time that suits you.</div>
+            <div class="card-soft p-4">
+                <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
+                <form th:action="@{/appointments/book}" method="post">
+                    <label class="form-label fw-semibold" for="doctorId"><i class="bi bi-person-badge me-1"></i>Doctor</label>
+                    <select class="form-select mb-3" id="doctorId" name="doctorId" required>
+                        <option value="">Choose a doctor</option>
+                        <option th:each="d : ${doctors}" th:value="${d.id}"
+                                th:text="|${d.name} - ${d.specialization}|"></option>
+                    </select>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="date"><i class="bi bi-calendar3 me-1"></i>Date</label>
+                            <input class="form-control mb-3" id="date" type="date" name="date" th:min="${today}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="slot"><i class="bi bi-clock me-1"></i>Time</label>
+                            <select class="form-select mb-3" id="slot" name="slot" required>
+                                <option th:each="s : ${slots}" th:value="${s}" th:text="${s}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-brand w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Confirm booking</button>
+                </form>
+            </div>
+            <div class="text-center mt-3"><a th:href="@{/dashboard}">Back to dashboard</a></div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

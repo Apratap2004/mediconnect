@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My records')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Medical records</h2>
+    <div class="page-sub mb-4">Keep your reports and prescriptions in one place.</div>
+
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card-soft p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up me-1 text-success"></i>Upload a file</h5>
+                <form th:action="@{/records}" method="post" enctype="multipart/form-data">
+                    <label class="form-label fw-semibold" for="file">File (PDF, PNG or JPG, up to 3 MB)</label>
+                    <input class="form-control mb-3" id="file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required>
+                    <label class="form-label fw-semibold" for="description">Short note</label>
+                    <input class="form-control mb-3" id="description" name="description" maxlength="200" placeholder="e.g. Blood test report">
+                    <button class="btn btn-brand w-100">Upload</button>
+                </form>
+                <div class="demo-note mt-3"><i class="bi bi-exclamation-triangle me-1"></i>Demo project: upload only sample files, never real medical documents.</div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card-soft overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead><tr><th>File</th><th>Note</th><th>Size</th><th>Date</th><th></th></tr></thead>
+                        <tbody>
+                        <tr th:each="r : ${list}">
+                            <td class="fw-semibold"><i class="bi bi-file-earmark-medical text-success me-1"></i><span th:text="${r.fileName}"></span></td>
+                            <td th:text="${r.description}"></td>
+                            <td th:text="${#numbers.formatDecimal(r.fileSize / 1024.0, 1, 1)} + ' KB'"></td>
+                            <td th:text="${r.uploadedOn}"></td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-brand" th:href="@{/records/{id}/download(id=${r.id})}">Download</a>
+                                <form class="d-inline" th:action="@{/records/{id}/delete(id=${r.id})}" method="post">
+                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(list)}">
+                            <td colspan="5" class="text-center text-muted py-4">No files yet.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

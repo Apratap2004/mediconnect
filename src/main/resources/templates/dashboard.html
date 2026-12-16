@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h2 class="page-title mb-0" th:text="'Hello, ' + ${user.fullName}">Hello</h2>
+            <div class="page-sub">Here is a quick look at your health appointments.</div>
+        </div>
+        <a class="btn btn-brand" th:href="@{/appointments/book}"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card">
+                <div class="stat-icon bg-grad-teal"><i class="bi bi-calendar-event"></i></div>
+                <div><div class="stat-value" th:text="${upcomingCount}">0</div><div class="stat-label">Upcoming</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card">
+                <div class="stat-icon bg-grad-blue"><i class="bi bi-check2-circle"></i></div>
+                <div><div class="stat-value" th:text="${completedCount}">0</div><div class="stat-label">Completed</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card">
+                <div class="stat-icon bg-grad-violet"><i class="bi bi-journal-medical"></i></div>
+                <div><div class="stat-value" th:text="${totalCount}">0</div><div class="stat-label">Total visits booked</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a class="text-decoration-none text-reset" th:href="@{/records}">
+                <div class="card-soft stat-card hover-lift">
+                    <div class="stat-icon bg-grad-amber"><i class="bi bi-file-earmark-medical"></i></div>
+                    <div><div class="stat-value" th:text="${recordCount}">0</div><div class="stat-label">Health records</div></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="card-soft overflow-hidden">
+        <div class="p-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">Next appointments</h5>
+            <a class="small" th:href="@{/appointments}">View all</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${upcoming}">
+                    <td><div class="fw-semibold" th:text="${r.doctorName}"></div>
+                        <div class="small text-muted" th:text="${r.specialization}"></div></td>
+                    <td th:text="${r.date}"></td>
+                    <td th:text="${r.slot}"></td>
+                    <td><span class="badge" th:classappend="${r.badgeClass}" th:text="${r.status}"></span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(upcoming)}">
+                    <td colspan="4" class="text-center text-muted py-4">No upcoming appointments. Book your first one!</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

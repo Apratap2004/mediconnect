@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Patient records')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <a class="small" th:href="@{/doctor}"><i class="bi bi-arrow-left"></i> Back to schedule</a>
+    <h2 class="page-title mt-2 mb-0" th:text="'Records of ' + ${patientName}">Records</h2>
+    <div class="page-sub mb-4">Files shared by this patient.</div>
+    <div class="card-soft overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>File</th><th>Note</th><th>Size</th><th>Date</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${list}">
+                    <td class="fw-semibold"><i class="bi bi-file-earmark-medical text-success me-1"></i><span th:text="${r.fileName}"></span></td>
+                    <td th:text="${r.description}"></td>
+                    <td th:text="${#numbers.formatDecimal(r.fileSize / 1024.0, 1, 1)} + ' KB'"></td>
+                    <td th:text="${r.uploadedOn}"></td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-brand" th:href="@{/doctor/records/{id}/download(id=${r.id})}">Download</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(list)}">
+                    <td colspan="5" class="text-center text-muted py-4">This patient has not uploaded any files.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
