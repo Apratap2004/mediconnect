@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Contact messages')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Contact messages</h2>
+    <div class="page-sub mb-4">Messages sent from the Contact page.</div>
+    <div class="card-soft p-3" th:each="m : ${list}" style="margin-bottom:1rem">
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong th:text="${m.subject}">Subject</strong>
+            <span class="text-muted small" th:text="${m.createdOn}"></span>
+        </div>
+        <div class="small text-muted mb-2"><span th:text="${m.name}"></span> &middot; <span th:text="${m.email}"></span></div>
+        <p class="mb-0" th:text="${m.message}"></p>
+    </div>
+    <div class="text-muted" th:if="${#lists.isEmpty(list)}">No messages yet.</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

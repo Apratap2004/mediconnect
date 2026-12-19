@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Inventory')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+            <h2 class="page-title mb-0">Inventory &amp; expenses</h2>
+            <div class="page-sub">Medicines, supplies and equipment purchases in one place.</div>
+        </div>
+        <div class="card-soft px-3 py-2"><span class="text-muted small">Total spent</span>
+            <div class="fw-bold fs-5">&#8377;<span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0</span></div></div>
+    </div>
+
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="card-soft p-4 mb-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle me-1 text-success"></i>Add an item</h5>
+        <form th:action="@{/admin/inventory}" method="post" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="itemName">Item name</label>
+                <input class="form-control" id="itemName" name="itemName" maxlength="100" placeholder="Medicine / equipment name" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="category">Category</label>
+                <select class="form-select" id="category" name="category" required>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" for="quantity">Quantity</label>
+                <input class="form-control" id="quantity" type="number" name="quantity" min="0" value="1" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" for="cost">Cost (&#8377;)</label>
+                <input class="form-control" id="cost" type="number" name="cost" min="0" step="0.01" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="vendor">Vendor</label>
+                <input class="form-control" id="vendor" name="vendor" maxlength="100" placeholder="Supplier / hospital vendor">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="purchaseDate">Purchase date</label>
+                <input class="form-control" id="purchaseDate" type="date" name="purchaseDate" th:value="${today}" required>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn btn-brand w-100">Add item</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-soft overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>#</th><th>Item</th><th>Category</th><th>Qty</th><th>Cost</th><th>Vendor</th><th>Date</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="i, st : ${items}">
+                    <td th:text="${st.count}"></td>
+                    <td class="fw-semibold" th:text="${i.name}"></td>
+                    <td><span class="badge bg-light text-dark border" th:text="${i.category}"></span></td>
+                    <td th:text="${i.quantity}"></td>
+                    <td>&#8377;<span th:text="${#numbers.formatDecimal(i.cost, 1, 'COMMA', 2, 'POINT')}"></span></td>
+                    <td th:text="${i.vendor}"></td>
+                    <td th:text="${i.purchaseDate}"></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-brand" th:href="@{/admin/inventory/{id}/edit(id=${i.id})}">Edit</a>
+                        <form class="d-inline" th:action="@{/admin/inventory/{id}/delete(id=${i.id})}" method="post"
+                              data-confirm="Delete this item?">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(items)}"><td colspan="8" class="text-center text-muted py-4">No items yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

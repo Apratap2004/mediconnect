@@ -14,10 +14,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class AuthController {
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private final UserRepository users;
+    private final LoginThrottle throttle;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    // Checked when the email does not exist, so both cases take about the same time.
+    private final String dummyHash = encoder.encode("not-a-real-password");
 
-    public AuthController(UserRepository users) {
+    public AuthController(UserRepository users, LoginThrottle throttle) {
         this.users = users;
+        this.throttle = throttle;
     }
 
     @GetMapping("/register")
@@ -55,11 +59,19 @@ public class AuthController {
     @PostMapping("/login")
     public String login(@RequestParam String email, @RequestParam String password,
                         HttpServletRequest request, Model model) {
-        User user = users.findByEmail(email.trim().toLowerCase()).orElse(null);
-        if (user == null || !encoder.matches(password, user.getPassword())) {
+        String key = email.trim().toLowerCase();
+        if (throttle.isBlocked(key)) {
+            model.addAttribute("error", "Too many wrong attempts. Please try again after 15 minutes.");
+            return "login";
+        }
+        User user = users.findByEmail(key).orElse(null);
+        boolean ok = encoder.matches(password, user == null ? dummyHash : user.getPassword()) && user != null;
+        if (!ok) {
+            throttle.recordFailure(key);
             model.addAttribute("error", "Wrong email or password.");
             return "login";
         }
+        throttle.reset(key);
         HttpSession session = request.getSession();
         session.setAttribute("userId", user.getId());
         session.setAttribute("userName", user.getFullName());

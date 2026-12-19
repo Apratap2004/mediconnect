@@ -6,26 +6,29 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class PasswordResetController {
-    private static final Logger log = LoggerFactory.getLogger(PasswordResetController.class);
     private final UserRepository users;
     private final PasswordResetTokenRepository tokens;
+    private final MailService mail;
+    private final LoginThrottle throttle;
+    private final String baseUrl;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public PasswordResetController(UserRepository users, PasswordResetTokenRepository tokens) {
+    public PasswordResetController(UserRepository users, PasswordResetTokenRepository tokens,
+                                   MailService mail, LoginThrottle throttle,
+                                   @Value("${app.base-url:http://localhost:8080}") String baseUrl) {
         this.users = users;
         this.tokens = tokens;
+        this.mail = mail;
+        this.throttle = throttle;
+        this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
     }
 
     private static String hash(String raw) {
@@ -45,19 +48,28 @@ public class PasswordResetController {
     }
 
     @GetMapping("/forgot")
-    public String forgotPage() { return "forgot"; }
+    public String forgotPage() {
+        return "forgot";
+    }
 
     @PostMapping("/forgot")
     public String forgot(@RequestParam String email, Model model) {
-        User user = users.findByEmail(email.trim().toLowerCase()).orElse(null);
-        if (user != null) {
-            byte[] b = new byte[32];
-            new SecureRandom().nextBytes(b);
-            String raw = Base64.getUrlEncoder().withoutPadding().encodeToString(b);
-            tokens.deleteByUserId(user.getId());
-            tokens.save(new PasswordResetToken(hash(raw), user.getId(), LocalDateTime.now().plusMinutes(30)));
-            log.info("DEV ONLY - password reset link for {}: http://localhost:8080/reset?token={}", user.getEmail(), raw);
+        String clean = email.trim().toLowerCase();
+        String key = "forgot:" + clean;
+        // At most 5 reset requests per email in 15 minutes, so nobody can flood an inbox.
+        if (!throttle.isBlocked(key)) {
+            throttle.recordFailure(key);
+            User user = users.findByEmail(clean).orElse(null);
+            if (user != null) {
+                byte[] b = new byte[32];
+                new SecureRandom().nextBytes(b);
+                String raw = Base64.getUrlEncoder().withoutPadding().encodeToString(b);
+                tokens.deleteByUserId(user.getId());
+                tokens.save(new PasswordResetToken(hash(raw), user.getId(), LocalDateTime.now().plusMinutes(30)));
+                mail.sendResetLink(user.getEmail(), baseUrl + "/reset?token=" + raw);
+            }
         }
+        // The same answer whether or not the email exists, so nobody can find out who is registered.
         model.addAttribute("message", "If this email is registered, a reset link has been sent. It is valid for 30 minutes.");
         return "forgot";
     }

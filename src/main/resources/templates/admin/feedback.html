@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Patient feedback')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Patient feedback</h2>
+    <div class="page-sub mb-4">Ratings and comments from completed visits.</div>
+    <div class="card-soft overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>Doctor</th><th>Patient</th><th>Rating</th><th>Comments</th><th>Date</th></tr></thead>
+                <tbody>
+                <tr th:each="f : ${list}">
+                    <td class="fw-semibold" th:text="${f.doctor.name}"></td>
+                    <td th:text="${names.get(f.patientId)}"></td>
+                    <td class="text-warning text-nowrap">
+                        <i class="bi bi-star-fill" th:each="i : ${#numbers.sequence(1, f.rating)}"></i>
+                        <span class="text-muted small" th:text="${f.rating} + '/5'"></span>
+                    </td>
+                    <td th:text="${f.comments}"></td>
+                    <td th:text="${f.createdOn}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(list)}"><td colspan="5" class="text-center text-muted py-4">No feedback yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Users')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Users and doctors</h2>
+    <div class="page-sub mb-4">Add doctors and see everyone who has an account.</div>
+
+    <div class="alert alert-success" th:if="${added}">Doctor account created. Share the temporary password with the doctor safely.</div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card-soft p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-person-plus me-1 text-success"></i>Add a doctor</h5>
+                <form th:action="@{/admin/doctors}" method="post">
+                    <label class="form-label fw-semibold" for="fullName">Full name</label>
+                    <input class="form-control mb-3" id="fullName" name="fullName" maxlength="80" placeholder="Dr. Name" required>
+                    <label class="form-label fw-semibold" for="email">Email</label>
+                    <input class="form-control mb-3" id="email" type="email" name="email" maxlength="120" required>
+                    <label class="form-label fw-semibold" for="specialization">Specialization</label>
+                    <input class="form-control mb-3" id="specialization" name="specialization" list="specList" maxlength="60" required>
+                    <datalist id="specList"><option th:each="s : ${specializations}" th:value="${s}"></option></datalist>
+                    <label class="form-label fw-semibold" for="password">Temporary password</label>
+                    <input class="form-control mb-3" id="password" type="password" name="password" minlength="8" maxlength="60" required>
+                    <button class="btn btn-brand w-100">Create doctor</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card-soft overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+                        <tbody>
+                        <tr th:each="u : ${users}">
+                            <td class="fw-semibold" th:text="${u.fullName}"></td>
+                            <td th:text="${u.email}"></td>
+                            <td><span class="badge"
+                                      th:classappend="${u.role == 'ADMIN'} ? 'bg-danger' : (${u.role == 'DOCTOR'} ? 'bg-info text-dark' : 'bg-secondary')"
+                                      th:text="${u.role}"></span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

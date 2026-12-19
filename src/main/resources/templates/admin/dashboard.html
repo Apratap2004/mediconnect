@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Admin dashboard</h2>
+    <div class="page-sub mb-4">A quick overview of MediConnect.</div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card"><div class="stat-icon bg-grad-teal"><i class="bi bi-people"></i></div>
+                <div><div class="stat-value" th:text="${userCount}">0</div><div class="stat-label">Total users</div></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card"><div class="stat-icon bg-grad-blue"><i class="bi bi-person-badge"></i></div>
+                <div><div class="stat-value" th:text="${doctorCount}">0</div><div class="stat-label">Doctors</div></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card"><div class="stat-icon bg-grad-violet"><i class="bi bi-calendar-check"></i></div>
+                <div><div class="stat-value" th:text="${appointmentCount}">0</div><div class="stat-label">Appointments</div></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card"><div class="stat-icon bg-grad-amber"><i class="bi bi-hourglass-split"></i></div>
+                <div><div class="stat-value" th:text="${pendingCount}">0</div><div class="stat-label">Waiting for approval</div></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card"><div class="stat-icon bg-grad-rose"><i class="bi bi-envelope"></i></div>
+                <div><div class="stat-value" th:text="${messageCount}">0</div><div class="stat-label">Contact messages</div></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card-soft stat-card"><div class="stat-icon bg-grad-teal"><i class="bi bi-cash-coin"></i></div>
+                <div><div class="stat-value">&#8377;<span th:text="${#numbers.formatDecimal(spend, 1, 'COMMA', 2, 'POINT')}">0</span></div>
+                    <div class="stat-label">Inventory spending</div></div></div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-4">
+            <div class="card-soft p-3 h-100">
+                <h6 class="fw-bold mb-3">Appointments by status</h6>
+                <div class="chart-box">
+                    <canvas data-chart="doughnut" th:attr="data-labels=${statusLabels},data-values=${statusValues}"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card-soft p-3 h-100">
+                <h6 class="fw-bold mb-3">Appointments per doctor</h6>
+                <div class="chart-box">
+                    <canvas data-chart="bar" data-label="Appointments" th:attr="data-labels=${doctorLabels},data-values=${doctorValues}"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card-soft p-3 h-100">
+                <h6 class="fw-bold mb-3">Inventory spending by category (&#8377;)</h6>
+                <div class="chart-box">
+                    <canvas data-chart="bar" data-label="Spent" th:attr="data-labels=${inventoryLabels},data-values=${inventoryValues}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-soft overflow-hidden">
+        <div class="p-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">Recent appointments</h5>
+            <a class="small" th:href="@{/admin/appointments}">View all</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${recent}">
+                    <td th:text="${r.patientName}"></td>
+                    <td th:text="${r.doctorName}"></td>
+                    <td th:text="${r.date}"></td>
+                    <td th:text="${r.slot}"></td>
+                    <td><span class="badge" th:classappend="${r.badgeClass}" th:text="${r.status}"></span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(recent)}"><td colspan="5" class="text-center text-muted py-4">No appointments yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/charts.js}"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Feedback')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Your feedback</h2>
+    <div class="page-sub mb-4">Tell us how your visit went. You can review a doctor after a completed appointment.</div>
+
+    <div class="alert alert-success" th:if="${thanks}"><i class="bi bi-heart-fill me-1"></i>Thank you! Your feedback has been submitted.</div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card-soft p-4">
+                <h5 class="fw-bold mb-3">Rate a visit</h5>
+                <div th:if="${#lists.isEmpty(eligible)}" class="text-muted">
+                    No completed visits waiting for a review. Once a doctor marks your appointment as completed, it will appear here.
+                </div>
+                <form th:unless="${#lists.isEmpty(eligible)}" th:action="@{/feedback}" method="post">
+                    <label class="form-label fw-semibold" for="appointmentId">Visit</label>
+                    <select class="form-select mb-3" id="appointmentId" name="appointmentId" required>
+                        <option th:each="r : ${eligible}" th:value="${r.id}"
+                                th:text="|${r.doctorName} - ${r.date}|"></option>
+                    </select>
+                    <div class="form-label fw-semibold">Rating</div>
+                    <div class="star-rating mb-3">
+                        <input type="radio" id="star5" name="rating" value="5" required><label for="star5">&#9733;</label>
+                        <input type="radio" id="star4" name="rating" value="4"><label for="star4">&#9733;</label>
+                        <input type="radio" id="star3" name="rating" value="3"><label for="star3">&#9733;</label>
+                        <input type="radio" id="star2" name="rating" value="2"><label for="star2">&#9733;</label>
+                        <input type="radio" id="star1" name="rating" value="1"><label for="star1">&#9733;</label>
+                    </div>
+                    <label class="form-label fw-semibold" for="comments">Comments</label>
+                    <textarea class="form-control mb-3" id="comments" name="comments" rows="3" maxlength="500"
+                              placeholder="Share your experience (optional)"></textarea>
+                    <button class="btn btn-brand w-100">Submit feedback</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card-soft p-4">
+                <h5 class="fw-bold mb-3">Your past feedback</h5>
+                <div th:each="f : ${mine}" class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong th:text="${f.doctor.name}">Doctor</strong>
+                        <span class="text-muted small" th:text="${f.createdOn}"></span>
+                    </div>
+                    <div class="text-warning">
+                        <i class="bi bi-star-fill" th:each="i : ${#numbers.sequence(1, f.rating)}"></i>
+                        <span class="text-muted small ms-1" th:text="${f.rating} + ' / 5'">5 / 5</span>
+                    </div>
+                    <p class="mb-0 mt-1" th:text="${f.comments}"></p>
+                </div>
+                <div class="text-muted" th:if="${#lists.isEmpty(mine)}">You have not given any feedback yet.</div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

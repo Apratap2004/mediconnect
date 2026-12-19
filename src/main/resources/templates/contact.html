@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Contact')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">Contact us</h2>
+    <div class="page-sub mb-4">Questions, suggestions or complaints? Send us a message.</div>
+
+    <div class="alert alert-success" th:if="${sent}"><i class="bi bi-check-circle me-1"></i>Your message has been sent. Thank you!</div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card-soft p-4">
+                <form th:action="@{/contact}" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="name">Full name</label>
+                            <input class="form-control mb-3" id="name" name="name" maxlength="100" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="email">Email</label>
+                            <input class="form-control mb-3" id="email" type="email" name="email" maxlength="120" required>
+                        </div>
+                    </div>
+                    <label class="form-label fw-semibold" for="subject">Subject</label>
+                    <input class="form-control mb-3" id="subject" name="subject" maxlength="150" required>
+                    <label class="form-label fw-semibold" for="message">Message</label>
+                    <textarea class="form-control mb-3" id="message" name="message" rows="5" minlength="10" maxlength="2000" required></textarea>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Leave this field empty</label>
+                        <input id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <button class="btn btn-brand px-4"><i class="bi bi-send me-1"></i>Send message</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card-soft p-4 mb-3">
+                <div class="d-flex gap-3">
+                    <div class="feature-icon bg-grad-rose"><i class="bi bi-telephone-fill"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">In an emergency</h6>
+                        <p class="mb-0 text-muted">Call your local emergency number right away. In India: <strong>112</strong>, ambulance <strong>102</strong> or <strong>108</strong>.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-note"><i class="bi bi-info-circle me-1"></i>MediConnect is a demo project. Messages are read by the project administrator, and the site is not a real medical service.</div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

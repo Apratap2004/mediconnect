@@ -14,7 +14,7 @@
         <div class="col-lg-4">
             <div class="card-soft p-4">
                 <h5 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up me-1 text-success"></i>Upload a file</h5>
-                <form th:action="@{/records}" method="post" enctype="multipart/form-data">
+                <form th:action="@{/records(_csrf=${_csrf.token})}" method="post" enctype="multipart/form-data">
                     <label class="form-label fw-semibold" for="file">File (PDF, PNG or JPG, up to 3 MB)</label>
                     <input class="form-control mb-3" id="file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required>
                     <label class="form-label fw-semibold" for="description">Short note</label>

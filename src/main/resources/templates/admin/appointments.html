@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('All appointments')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+    <h2 class="page-title mb-0">All appointments</h2>
+    <div class="page-sub mb-4">Every booking in the system, newest first.</div>
+    <div class="card-soft overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead><tr><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${list}">
+                    <td class="fw-semibold" th:text="${r.patientName}"></td>
+                    <td th:text="${r.doctorName}"></td>
+                    <td th:text="${r.specialization}"></td>
+                    <td th:text="${r.date}"></td>
+                    <td th:text="${r.slot}"></td>
+                    <td><span class="badge" th:classappend="${r.badgeClass}" th:text="${r.status}"></span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(list)}"><td colspan="6" class="text-center text-muted py-4">No appointments yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

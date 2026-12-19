@@ -118,3 +118,14 @@ a { color: var(--brand-dark); }
   border-radius: 12px; padding: .6rem .9rem; font-size: .85rem;
 }
 .chart-box { position: relative; height: 280px; }
+
+/* Star rating (feedback form) */
+.star-rating { display: inline-flex; flex-direction: row-reverse; gap: .2rem; font-size: 2rem; line-height: 1; }
+.star-rating input { display: none; }
+.star-rating label { cursor: pointer; color: #cbd5e1; transition: color .15s; margin: 0; }
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label { color: #f59e0b; }
+
+/* Hidden trap field against spam bots */
+.hp-field { position: absolute; left: -5000px; height: 0; overflow: hidden; }

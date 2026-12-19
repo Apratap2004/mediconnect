@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Edit item')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4" style="max-width:640px">
+    <h2 class="page-title mb-3">Edit item</h2>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+    <div class="card-soft p-4">
+        <form th:action="@{/admin/inventory/{id}(id=${item.id})}" method="post" class="row g-3">
+            <div class="col-12">
+                <label class="form-label fw-semibold" for="itemName">Item name</label>
+                <input class="form-control" id="itemName" name="itemName" maxlength="100" th:value="${item.name}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="category">Category</label>
+                <select class="form-select" id="category" name="category" required>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == item.category}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" for="quantity">Quantity</label>
+                <input class="form-control" id="quantity" type="number" name="quantity" min="0" th:value="${item.quantity}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" for="cost">Cost (&#8377;)</label>
+                <input class="form-control" id="cost" type="number" name="cost" min="0" step="0.01" th:value="${item.cost}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="vendor">Vendor</label>
+                <input class="form-control" id="vendor" name="vendor" maxlength="100" th:value="${item.vendor}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="purchaseDate">Purchase date</label>
+                <input class="form-control" id="purchaseDate" type="date" name="purchaseDate" th:value="${item.purchaseDate}" required>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-brand px-4">Save changes</button>
+                <a class="btn btn-outline-secondary" th:href="@{/admin/inventory}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
