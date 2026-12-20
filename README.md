@@ -4,7 +4,7 @@ A web-based healthcare management system where patients book doctor appointments
 
 > Team project and i happy to share i lead the project with the group of (4 members), built as a BCA minor project at Goel Institute of Higher Studies, Lucknow (University of Lucknow). This is a demo: it uses sample data and must not be used for real medical information.
 
-**Live demo:** _add your Render link here_
+**Live demo:** https://mediconnect-vqqp.onrender.com/
 
 ## Features
 
