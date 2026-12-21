@@ -3,22 +3,33 @@
 <head th:replace="~{fragments :: head('Reset password')}"></head>
 <body>
 <nav th:replace="~{fragments :: nav}"></nav>
-<div class="auth-wrap">
-    <div class="card-soft auth-card">
-        <div class="text-center mb-4">
-            <img class="auth-logo mb-2" th:src="@{/img/logo.svg}" alt="">
-            <h3 class="page-title mb-1">Set a new password</h3>
-            <div class="page-sub">Choose a strong password</div>
+<div class="auth-split">
+    <aside class="auth-side">
+        <img th:src="@{/img/logo.svg}" width="56" height="56" alt="" class="mb-3">
+        <h2>Choose a new password</h2>
+        <p style="color:rgba(255,255,255,.88);max-width:420px">Pick something strong that you have not used anywhere else.</p>
+        <ul class="auth-points">
+                <li><i class="bi bi-key"></i><span>At least 8 characters</span></li>
+                <li><i class="bi bi-shield-check"></i><span>Old sessions stay safe</span></li>
+                <li><i class="bi bi-box-arrow-in-right"></i><span>Log in right after saving</span></li>
+        </ul>
+    </aside>
+    <section class="auth-main">
+        <div class="card-soft auth-card">
+            <div class="text-center mb-4">
+                <h3 class="page-title mb-1">Set a new password</h3>
+                <div class="page-sub">Choose a strong password</div>
+            </div>
+            <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
+            <form th:if="${token}" th:action="@{/reset}" method="post">
+                <input type="hidden" name="token" th:value="${token}">
+                <label class="form-label fw-semibold" for="password">New password</label>
+                <input class="form-control mb-3" id="password" type="password" name="password" placeholder="At least 8 characters" minlength="8" maxlength="60" required>
+                <button class="btn btn-brand w-100 py-2">Change password</button>
+            </form>
+            <div class="text-center mt-3 small"><a th:href="@{/forgot}">Request a new link</a></div>
         </div>
-        <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
-        <form th:if="${token}" th:action="@{/reset}" method="post">
-            <input type="hidden" name="token" th:value="${token}">
-            <label class="form-label fw-semibold" for="password">New password</label>
-            <input class="form-control mb-3" id="password" type="password" name="password" placeholder="At least 8 characters" minlength="8" maxlength="60" required>
-            <button class="btn btn-brand w-100 py-2">Change password</button>
-        </form>
-        <div class="text-center mt-3 small"><a th:href="@{/forgot}">Request a new link</a></div>
-    </div>
+    </section>
 </div>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

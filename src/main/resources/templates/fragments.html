@@ -60,10 +60,61 @@
     </div>
 </nav>
 
-<footer th:fragment="footer" class="app-footer">
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-        <span><i class="bi bi-heart-pulse-fill text-info me-1"></i>MediConnect &middot; Demo healthcare project</span>
-        <span>Please do not upload real medical documents or personal health data.</span>
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <div class="row g-4 footer-top">
+            <div class="col-lg-4">
+                <a class="footer-brand" th:href="@{/}">
+                    <img th:src="@{/img/logo.svg}" width="34" height="34" alt="">MediConnect
+                </a>
+                <p class="footer-text mb-3">Book doctor appointments, keep your health records in one place and let clinics manage their day, all in one simple platform.</p>
+                <a class="btn btn-sm btn-outline-light" href="https://github.com/Apratap2004/mediconnect" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-github me-1"></i>View source on GitHub
+                </a>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Explore</h6>
+                <ul class="footer-links">
+                    <li><a th:href="@{/}"><i class="bi bi-house"></i>Home</a></li>
+                    <li><a th:href="@{/contact}"><i class="bi bi-envelope"></i>Contact</a></li>
+                    <li th:if="${navName == null}"><a th:href="@{/login}"><i class="bi bi-box-arrow-in-right"></i>Login</a></li>
+                    <li th:if="${navName == null}"><a th:href="@{/register}"><i class="bi bi-person-plus"></i>Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h6>Your account</h6>
+                <ul class="footer-links">
+                    <th:block th:if="${navRole == 'PATIENT'}">
+                        <li><a th:href="@{/dashboard}"><i class="bi bi-speedometer2"></i>Dashboard</a></li>
+                        <li><a th:href="@{/appointments/book}"><i class="bi bi-calendar-plus"></i>Book appointment</a></li>
+                        <li><a th:href="@{/records}"><i class="bi bi-folder2-open"></i>Health records</a></li>
+                        <li><a th:href="@{/feedback}"><i class="bi bi-star"></i>Feedback</a></li>
+                    </th:block>
+                    <th:block th:if="${navRole == 'DOCTOR'}">
+                        <li><a th:href="@{/doctor}"><i class="bi bi-calendar-week"></i>My schedule</a></li>
+                    </th:block>
+                    <th:block th:if="${navRole == 'ADMIN'}">
+                        <li><a th:href="@{/admin}"><i class="bi bi-speedometer2"></i>Admin dashboard</a></li>
+                        <li><a th:href="@{/admin/users}"><i class="bi bi-people"></i>Users</a></li>
+                        <li><a th:href="@{/admin/inventory}"><i class="bi bi-box-seam"></i>Inventory</a></li>
+                    </th:block>
+                    <th:block th:if="${navRole == null}">
+                        <li class="text-secondary">Log in to book appointments and manage your records.</li>
+                    </th:block>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h6>In an emergency</h6>
+                <div class="footer-emergency">
+                    <i class="bi bi-telephone-fill me-1"></i>Call <strong>112</strong>, ambulance <strong>102</strong> or <strong>108</strong> (India). Do not use this website for emergencies.
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> MediConnect &middot; BCA minor project &middot; demo only, not a medical service</span>
+            <span class="footer-tech d-none d-md-inline">Built with<span>Spring Boot</span><span>PostgreSQL</span><span>Bootstrap</span></span>
+            <a class="to-top" href="#"><i class="bi bi-arrow-up-circle"></i>Back to top</a>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script th:src="@{/js/app.js}"></script>

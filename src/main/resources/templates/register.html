@@ -3,27 +3,38 @@
 <head th:replace="~{fragments :: head('Register')}"></head>
 <body>
 <nav th:replace="~{fragments :: nav}"></nav>
-<div class="auth-wrap">
-    <div class="card-soft auth-card">
-        <div class="text-center mb-4">
-            <img class="auth-logo mb-2" th:src="@{/img/logo.svg}" alt="">
-            <h3 class="page-title mb-1">Create your account</h3>
-            <div class="page-sub">Book appointments in minutes</div>
+<div class="auth-split">
+    <aside class="auth-side">
+        <img th:src="@{/img/logo.svg}" width="56" height="56" alt="" class="mb-3">
+        <h2>Create your account</h2>
+        <p style="color:rgba(255,255,255,.88);max-width:420px">Join MediConnect and book your first appointment in minutes.</p>
+        <ul class="auth-points">
+                <li><i class="bi bi-person-check"></i><span>Free to join, takes a minute</span></li>
+                <li><i class="bi bi-calendar-plus"></i><span>Choose your doctor and time</span></li>
+                <li><i class="bi bi-star"></i><span>Rate your visit afterwards</span></li>
+        </ul>
+    </aside>
+    <section class="auth-main">
+        <div class="card-soft auth-card">
+            <div class="text-center mb-4">
+                <h3 class="page-title mb-1">Create account</h3>
+                <div class="page-sub">It only takes a few seconds</div>
+            </div>
+            <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
+            <form th:action="@{/register}" method="post">
+                <label class="form-label fw-semibold" for="fullName">Full name</label>
+                <input class="form-control mb-3" id="fullName" name="fullName" placeholder="Your name" maxlength="80" required>
+                <label class="form-label fw-semibold" for="email">Email</label>
+                <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" maxlength="120" required>
+                <label class="form-label fw-semibold" for="password">Password</label>
+                <input class="form-control mb-1" id="password" type="password" name="password" placeholder="At least 8 characters" minlength="8" maxlength="60" required>
+                <div class="form-text mb-3">Use a password you do not use anywhere else.</div>
+                <button class="btn btn-brand w-100 py-2">Register</button>
+            </form>
+            <div class="demo-note mt-3"><i class="bi bi-info-circle me-1"></i>Demo project: please do not enter real health information.</div>
+            <div class="text-center mt-3 small">Already registered? <a th:href="@{/login}">Login</a></div>
         </div>
-        <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
-        <form th:action="@{/register}" method="post">
-            <label class="form-label fw-semibold" for="fullName">Full name</label>
-            <input class="form-control mb-3" id="fullName" name="fullName" placeholder="Your name" maxlength="80" required>
-            <label class="form-label fw-semibold" for="email">Email</label>
-            <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" maxlength="120" required>
-            <label class="form-label fw-semibold" for="password">Password</label>
-            <input class="form-control mb-1" id="password" type="password" name="password" placeholder="At least 8 characters" minlength="8" maxlength="60" required>
-            <div class="form-text mb-3">Use a password you do not use anywhere else.</div>
-            <button class="btn btn-brand w-100 py-2">Register</button>
-        </form>
-        <div class="demo-note mt-3"><i class="bi bi-info-circle me-1"></i>Demo project: please do not enter real health information.</div>
-        <div class="text-center mt-3 small">Already registered? <a th:href="@{/login}">Login</a></div>
-    </div>
+    </section>
 </div>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

@@ -3,21 +3,32 @@
 <head th:replace="~{fragments :: head('Forgot password')}"></head>
 <body>
 <nav th:replace="~{fragments :: nav}"></nav>
-<div class="auth-wrap">
-    <div class="card-soft auth-card">
-        <div class="text-center mb-4">
-            <img class="auth-logo mb-2" th:src="@{/img/logo.svg}" alt="">
-            <h3 class="page-title mb-1">Forgot password?</h3>
-            <div class="page-sub">We will send you a reset link</div>
+<div class="auth-split">
+    <aside class="auth-side">
+        <img th:src="@{/img/logo.svg}" width="56" height="56" alt="" class="mb-3">
+        <h2>Forgot your password?</h2>
+        <p style="color:rgba(255,255,255,.88);max-width:420px">Enter your email and we will send you a link to choose a new one.</p>
+        <ul class="auth-points">
+                <li><i class="bi bi-envelope-check"></i><span>The link works for 30 minutes</span></li>
+                <li><i class="bi bi-1-circle"></i><span>It can be used only once</span></li>
+                <li><i class="bi bi-shield-lock"></i><span>We never show who is registered</span></li>
+        </ul>
+    </aside>
+    <section class="auth-main">
+        <div class="card-soft auth-card">
+            <div class="text-center mb-4">
+                <h3 class="page-title mb-1">Reset your password</h3>
+                <div class="page-sub">We will email you a secure link</div>
+            </div>
+            <div class="alert alert-success py-2" th:if="${message}" th:text="${message}"></div>
+            <form th:action="@{/forgot}" method="post">
+                <label class="form-label fw-semibold" for="email">Registered email</label>
+                <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" required>
+                <button class="btn btn-brand w-100 py-2">Send reset link</button>
+            </form>
+            <div class="text-center mt-3 small"><a th:href="@{/login}">Back to login</a></div>
         </div>
-        <div class="alert alert-success py-2" th:if="${message}" th:text="${message}"></div>
-        <form th:action="@{/forgot}" method="post">
-            <label class="form-label fw-semibold" for="email">Registered email</label>
-            <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" required>
-            <button class="btn btn-brand w-100 py-2">Send reset link</button>
-        </form>
-        <div class="text-center mt-3 small"><a th:href="@{/login}">Back to login</a></div>
-    </div>
+    </section>
 </div>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

@@ -3,24 +3,35 @@
 <head th:replace="~{fragments :: head('Login')}"></head>
 <body>
 <nav th:replace="~{fragments :: nav}"></nav>
-<div class="auth-wrap">
-    <div class="card-soft auth-card">
-        <div class="text-center mb-4">
-            <img class="auth-logo mb-2" th:src="@{/img/logo.svg}" alt="">
-            <h3 class="page-title mb-1">Welcome back</h3>
-            <div class="page-sub">Sign in to your MediConnect account</div>
+<div class="auth-split">
+    <aside class="auth-side">
+        <img th:src="@{/img/logo.svg}" width="56" height="56" alt="" class="mb-3">
+        <h2>Welcome back</h2>
+        <p style="color:rgba(255,255,255,.88);max-width:420px">Sign in to see your appointments, records and messages.</p>
+        <ul class="auth-points">
+                <li><i class="bi bi-calendar-check"></i><span>Book and manage appointments</span></li>
+                <li><i class="bi bi-folder2-open"></i><span>Keep your reports in one place</span></li>
+                <li><i class="bi bi-shield-lock"></i><span>Your account is protected</span></li>
+        </ul>
+    </aside>
+    <section class="auth-main">
+        <div class="card-soft auth-card">
+            <div class="text-center mb-4">
+                <h3 class="page-title mb-1">Sign in</h3>
+                <div class="page-sub">Use your MediConnect email and password</div>
+            </div>
+            <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
+            <form th:action="@{/login}" method="post">
+                <label class="form-label fw-semibold" for="email">Email</label>
+                <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" required>
+                <label class="form-label fw-semibold" for="password">Password</label>
+                <input class="form-control mb-2" id="password" type="password" name="password" placeholder="Your password" required>
+                <div class="text-end mb-3"><a class="small" th:href="@{/forgot}">Forgot password?</a></div>
+                <button class="btn btn-brand w-100 py-2">Login</button>
+            </form>
+            <div class="text-center mt-3 small">New here? <a th:href="@{/register}">Create an account</a></div>
         </div>
-        <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
-        <form th:action="@{/login}" method="post">
-            <label class="form-label fw-semibold" for="email">Email</label>
-            <input class="form-control mb-3" id="email" type="email" name="email" placeholder="you@example.com" required>
-            <label class="form-label fw-semibold" for="password">Password</label>
-            <input class="form-control mb-2" id="password" type="password" name="password" placeholder="Your password" required>
-            <div class="text-end mb-3"><a class="small" th:href="@{/forgot}">Forgot password?</a></div>
-            <button class="btn btn-brand w-100 py-2">Login</button>
-        </form>
-        <div class="text-center mt-3 small">New here? <a th:href="@{/register}">Create an account</a></div>
-    </div>
+    </section>
 </div>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

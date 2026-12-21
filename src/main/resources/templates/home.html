@@ -6,25 +6,29 @@
 
 <section class="hero">
     <div class="container">
-        <div class="row align-items-center g-4">
+        <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <span class="badge bg-light text-dark mb-3"><i class="bi bi-shield-check text-success me-1"></i>Secure &amp; simple</span>
-                <h1 class="display-4">Healthcare, made simple.</h1>
-                <p class="lead mt-3">Book doctor appointments in a few clicks, keep your reports in one place and
-                    let doctors manage their day, all in a single platform.</p>
+                <span class="badge bg-light text-dark mb-3"><i class="bi bi-shield-check text-success me-1"></i>Secure &amp; simple healthcare</span>
+                <h1 class="display-4">Your health, <span class="text-gradient">one click away.</span></h1>
+                <p class="lead mt-3">Book doctor appointments, keep your reports safe in one place, and let doctors manage their day, all on a single, easy platform.</p>
                 <div class="d-flex flex-wrap gap-2 mt-4" th:if="${navName == null}">
-                    <a class="btn btn-light btn-lg px-4" th:href="@{/register}"><i class="bi bi-person-plus me-1"></i>Get started</a>
-                    <a class="btn btn-outline-light btn-lg px-4" th:href="@{/login}">Login</a>
+                    <a class="btn btn-light btn-lg btn-pill" th:href="@{/register}"><i class="bi bi-person-plus me-1"></i>Get started free</a>
+                    <a class="btn btn-outline-light btn-lg btn-pill" th:href="@{/login}">Login</a>
                 </div>
                 <div class="d-flex flex-wrap gap-2 mt-4" th:if="${navRole == 'PATIENT'}">
-                    <a class="btn btn-light btn-lg px-4" th:href="@{/appointments/book}"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>
-                    <a class="btn btn-outline-light btn-lg px-4" th:href="@{/dashboard}">My dashboard</a>
-                </div>
-                <div class="d-flex flex-wrap gap-2 mt-4" th:if="${navRole == 'ADMIN'}">
-                    <a class="btn btn-light btn-lg px-4" th:href="@{/admin}"><i class="bi bi-speedometer2 me-1"></i>Admin dashboard</a>
+                    <a class="btn btn-light btn-lg btn-pill" th:href="@{/appointments/book}"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>
+                    <a class="btn btn-outline-light btn-lg btn-pill" th:href="@{/dashboard}">My dashboard</a>
                 </div>
                 <div class="d-flex flex-wrap gap-2 mt-4" th:if="${navRole == 'DOCTOR'}">
-                    <a class="btn btn-light btn-lg px-4" th:href="@{/doctor}"><i class="bi bi-calendar-week me-1"></i>My schedule</a>
+                    <a class="btn btn-light btn-lg btn-pill" th:href="@{/doctor}"><i class="bi bi-calendar-week me-1"></i>My schedule</a>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-4" th:if="${navRole == 'ADMIN'}">
+                    <a class="btn btn-light btn-lg btn-pill" th:href="@{/admin}"><i class="bi bi-speedometer2 me-1"></i>Admin dashboard</a>
+                </div>
+                <div class="hero-badges">
+                    <span><i class="bi bi-lock me-1"></i>Encrypted passwords</span>
+                    <span><i class="bi bi-calendar-check me-1"></i>No double bookings</span>
+                    <span><i class="bi bi-phone me-1"></i>Works on mobile</span>
                 </div>
             </div>
             <div class="col-lg-6 text-center">
@@ -34,53 +38,139 @@
     </div>
 </section>
 
-<main class="container" style="margin-top:-3rem; position:relative; z-index:2;">
+<main class="container" style="margin-top:-3.5rem; position:relative; z-index:2;">
     <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-            <div class="card-soft hover-lift p-4 h-100">
+        <div class="col-md-6 col-lg-4">
+            <div class="card-soft hover-lift feature-card">
                 <div class="feature-icon bg-grad-teal mb-3"><i class="bi bi-calendar-check"></i></div>
-                <h5 class="fw-bold">Easy booking</h5>
-                <p class="text-muted mb-0">Pick a doctor, a date and a time. Double bookings are blocked automatically.</p>
+                <h5>Easy booking</h5>
+                <p class="text-muted mb-0">Pick a doctor, a date and a time. A slot that is taken is blocked automatically.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card-soft hover-lift p-4 h-100">
+        <div class="col-md-6 col-lg-4">
+            <div class="card-soft hover-lift feature-card">
                 <div class="feature-icon bg-grad-blue mb-3"><i class="bi bi-person-badge"></i></div>
-                <h5 class="fw-bold">Doctor dashboard</h5>
-                <p class="text-muted mb-0">Doctors see their schedule and approve or complete appointments.</p>
+                <h5>Doctor dashboard</h5>
+                <p class="text-muted mb-0">Doctors see their day at a glance and approve, complete or cancel visits.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card-soft hover-lift p-4 h-100">
+        <div class="col-md-6 col-lg-4">
+            <div class="card-soft hover-lift feature-card">
                 <div class="feature-icon bg-grad-amber mb-3"><i class="bi bi-file-earmark-medical"></i></div>
-                <h5 class="fw-bold">Health records</h5>
-                <p class="text-muted mb-0">Keep prescriptions and reports organised and easy to find.</p>
+                <h5>Health records</h5>
+                <p class="text-muted mb-0">Upload prescriptions and reports once, and share them with your doctor.</p>
             </div>
         </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card-soft hover-lift p-4 h-100">
+        <div class="col-md-6 col-lg-4">
+            <div class="card-soft hover-lift feature-card">
+                <div class="feature-icon bg-grad-rose mb-3"><i class="bi bi-star"></i></div>
+                <h5>Honest feedback</h5>
+                <p class="text-muted mb-0">Only patients with a completed visit can rate a doctor, so reviews stay real.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-soft hover-lift feature-card">
                 <div class="feature-icon bg-grad-violet mb-3"><i class="bi bi-bar-chart-line"></i></div>
-                <h5 class="fw-bold">Admin insights</h5>
-                <p class="text-muted mb-0">Clear numbers and charts for users, doctors and appointments.</p>
+                <h5>Admin insights</h5>
+                <p class="text-muted mb-0">Clear numbers and charts for users, doctors, appointments and spending.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-soft hover-lift feature-card">
+                <div class="feature-icon bg-grad-teal mb-3"><i class="bi bi-shield-lock"></i></div>
+                <h5>Built to be safe</h5>
+                <p class="text-muted mb-0">Protected forms, role-based access and login limits keep accounts secure.</p>
             </div>
         </div>
     </div>
 
-    <h3 class="text-center fw-bold mt-5 mb-4">How it works</h3>
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="d-flex gap-3"><div class="step-num">1</div>
-                <div><h6 class="fw-bold mb-1">Create an account</h6><p class="text-muted mb-0">Register with your email and a strong password.</p></div></div>
+    <section class="section">
+        <h3 class="section-title">Find the right specialist</h3>
+        <p class="section-sub">Doctors from common specialities are ready to take your booking.</p>
+        <div class="row g-3">
+            <div class="col-6 col-md-4"><div class="spec-chip"><i class="bi bi-heart-pulse"></i>Cardiology</div></div>
+            <div class="col-6 col-md-4"><div class="spec-chip"><i class="bi bi-bandaid"></i>Dermatology</div></div>
+            <div class="col-6 col-md-4"><div class="spec-chip"><i class="bi bi-person-walking"></i>Orthopedics</div></div>
+            <div class="col-6 col-md-4"><div class="spec-chip"><i class="bi bi-activity"></i>Neurology</div></div>
+            <div class="col-6 col-md-4"><div class="spec-chip"><i class="bi bi-emoji-smile"></i>Pediatrics</div></div>
+            <div class="col-6 col-md-4"><div class="spec-chip"><i class="bi bi-stethoscope"></i>General Physician</div></div>
         </div>
-        <div class="col-md-4">
-            <div class="d-flex gap-3"><div class="step-num">2</div>
-                <div><h6 class="fw-bold mb-1">Choose a doctor</h6><p class="text-muted mb-0">Select a specialist and an available time slot.</p></div></div>
+    </section>
+
+    <section class="section">
+        <h3 class="section-title">How it works</h3>
+        <p class="section-sub">Three simple steps from sign-up to your visit.</p>
+        <div class="row g-4 steps">
+            <div class="col-md-4"><div class="step-card">
+                <div class="step-num">1</div><h6 class="fw-bold">Create an account</h6>
+                <p class="text-muted mb-0">Register with your email and a strong password.</p></div></div>
+            <div class="col-md-4"><div class="step-card">
+                <div class="step-num">2</div><h6 class="fw-bold">Choose a doctor</h6>
+                <p class="text-muted mb-0">Select a specialist and a time slot that is free.</p></div></div>
+            <div class="col-md-4"><div class="step-card">
+                <div class="step-num">3</div><h6 class="fw-bold">Track your visit</h6>
+                <p class="text-muted mb-0">Watch the status move from pending to completed.</p></div></div>
         </div>
-        <div class="col-md-4">
-            <div class="d-flex gap-3"><div class="step-num">3</div>
-                <div><h6 class="fw-bold mb-1">Track your visit</h6><p class="text-muted mb-0">See the status change from pending to completed.</p></div></div>
+    </section>
+
+    <section class="section">
+        <h3 class="section-title">Made for everyone in the clinic</h3>
+        <p class="section-sub">Each person sees only what they need.</p>
+        <div class="row g-4">
+            <div class="col-lg-4"><div class="card-soft role-card">
+                <h5 class="fw-bold"><i class="bi bi-person-heart me-2 text-success"></i>Patients</h5>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i>Book and cancel appointments</li>
+                    <li><i class="bi bi-check-circle-fill"></i>Store reports and prescriptions</li>
+                    <li><i class="bi bi-check-circle-fill"></i>Rate doctors after a visit</li>
+                </ul></div></div>
+            <div class="col-lg-4"><div class="card-soft role-card role-doctor">
+                <h5 class="fw-bold"><i class="bi bi-person-badge me-2 text-primary"></i>Doctors</h5>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i>See the daily schedule</li>
+                    <li><i class="bi bi-check-circle-fill"></i>Approve and complete visits</li>
+                    <li><i class="bi bi-check-circle-fill"></i>View a patient's shared files</li>
+                </ul></div></div>
+            <div class="col-lg-4"><div class="card-soft role-card role-admin">
+                <h5 class="fw-bold"><i class="bi bi-speedometer2 me-2" style="color:#7c3aed"></i>Admins</h5>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i>Add doctors and view all users</li>
+                    <li><i class="bi bi-check-circle-fill"></i>Track inventory and expenses</li>
+                    <li><i class="bi bi-check-circle-fill"></i>Read messages and feedback</li>
+                </ul></div></div>
         </div>
-    </div>
+    </section>
+
+    <section class="section">
+        <h3 class="section-title">Questions you may have</h3>
+        <p class="section-sub">Quick, honest answers.</p>
+        <div class="accordion mx-auto" id="faq" style="max-width:760px">
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Is MediConnect a real medical service?</button></h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">No. It is a demo project built to show how a healthcare booking system works. Please use sample data only and never enter real health information.</div></div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How are passwords and files protected?</button></h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Passwords are stored as one-way hashes, forms are protected against forged requests, and each person can only open their own appointments and files.</div></div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How do doctors get an account?</button></h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">An administrator creates doctor accounts. Patients register themselves, so nobody can make themselves a doctor.</div></div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Why was the first page slow?</button></h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">This demo runs on free hosting that goes to sleep when nobody visits. The first request can take up to a minute, and after that it is fast.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" th:if="${navName == null}">
+        <div class="cta-band">
+            <h3 class="fw-bold mb-2">Ready to try MediConnect?</h3>
+            <p class="mb-4" style="color:rgba(255,255,255,.88)">Create a free account and book your first appointment in under a minute.</p>
+            <a class="btn btn-light btn-lg btn-pill" th:href="@{/register}"><i class="bi bi-rocket-takeoff me-1"></i>Create my account</a>
+        </div>
+    </section>
 </main>
 
 <footer th:replace="~{fragments :: footer}"></footer>

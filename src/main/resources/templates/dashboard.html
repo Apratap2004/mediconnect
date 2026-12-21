@@ -1,70 +1,286 @@
-<!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Dashboard')}"></head>
-<body>
-<nav th:replace="~{fragments :: nav}"></nav>
-<main class="container py-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <div>
-            <h2 class="page-title mb-0" th:text="'Hello, ' + ${user.fullName}">Hello</h2>
-            <div class="page-sub">Here is a quick look at your health appointments.</div>
-        </div>
-        <a class="btn btn-brand" th:href="@{/appointments/book}"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>
-    </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card">
-                <div class="stat-icon bg-grad-teal"><i class="bi bi-calendar-event"></i></div>
-                <div><div class="stat-value" th:text="${upcomingCount}">0</div><div class="stat-label">Upcoming</div></div>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+
+<body class="dashboard-body">
+
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<main class="container-fluid dashboard-container px-3 px-lg-5 py-4">
+
+    <!-- Welcome Section -->
+    <section class="welcome-section mb-4">
+        <div>
+            <span class="welcome-label">
+                <i class="bi bi-stars me-1"></i> HEALTHCARE DASHBOARD
+            </span>
+
+            <h2 class="welcome-title mt-2"
+                th:text="'Welcome back, ' + ${user.fullName}">
+                Welcome back!
+            </h2>
+
+            <p class="welcome-description">
+                Manage your healthcare journey and stay on top of your appointments.
+            </p>
+        </div>
+
+        <div class="welcome-actions">
+            <a th:href="@{/appointments/book}" class="btn btn-primary-custom">
+                <i class="bi bi-plus-lg me-2"></i>Book Appointment
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Statistics Cards -->
+    <section class="row g-4 mb-4">
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-teal">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-calendar2-week"></i>
+                    </div>
+                    <span class="stat-tag">Upcoming</span>
+                </div>
+
+                <h3 th:text="${upcomingCount}">0</h3>
+                <p>Upcoming Appointments</p>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card">
-                <div class="stat-icon bg-grad-blue"><i class="bi bi-check2-circle"></i></div>
-                <div><div class="stat-value" th:text="${completedCount}">0</div><div class="stat-label">Completed</div></div>
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-blue">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <span class="stat-tag">Completed</span>
+                </div>
+
+                <h3 th:text="${completedCount}">0</h3>
+                <p>Completed Visits</p>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card">
-                <div class="stat-icon bg-grad-violet"><i class="bi bi-journal-medical"></i></div>
-                <div><div class="stat-value" th:text="${totalCount}">0</div><div class="stat-label">Total visits booked</div></div>
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card stat-purple">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-clipboard2-pulse"></i>
+                    </div>
+                    <span class="stat-tag">Overall</span>
+                </div>
+
+                <h3 th:text="${totalCount}">0</h3>
+                <p>Total Appointments</p>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <a class="text-decoration-none text-reset" th:href="@{/records}">
-                <div class="card-soft stat-card hover-lift">
-                    <div class="stat-icon bg-grad-amber"><i class="bi bi-file-earmark-medical"></i></div>
-                    <div><div class="stat-value" th:text="${recordCount}">0</div><div class="stat-label">Health records</div></div>
+
+        <div class="col-6 col-xl-3">
+            <a th:href="@{/records}" class="text-decoration-none">
+                <div class="stat-card stat-orange">
+                    <div class="stat-top">
+                        <div class="stat-icon">
+                            <i class="bi bi-file-earmark-medical"></i>
+                        </div>
+                        <span class="stat-tag">Records</span>
+                    </div>
+
+                    <h3 th:text="${recordCount}">0</h3>
+                    <p>My Health Records</p>
                 </div>
             </a>
         </div>
-    </div>
 
-    <div class="card-soft overflow-hidden">
-        <div class="p-3 d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold mb-0">Next appointments</h5>
-            <a class="small" th:href="@{/appointments}">View all</a>
+    </section>
+
+
+    <!-- Main Dashboard Content -->
+    <section class="row g-4">
+
+        <!-- Appointments -->
+        <div class="col-lg-8">
+
+            <div class="dashboard-panel h-100">
+
+                <div class="panel-header">
+                    <div>
+                        <h5>Upcoming Appointments</h5>
+                        <p>Your next scheduled doctor visits</p>
+                    </div>
+
+                    <a th:href="@{/appointments}" class="view-all">
+                        View All <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table appointment-table align-middle">
+
+                        <thead>
+                        <tr>
+                            <th>DOCTOR</th>
+                            <th>DATE</th>
+                            <th>TIME</th>
+                            <th>STATUS</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="r : ${upcoming}">
+
+                            <td>
+                                <div class="doctor-info">
+                                    <div class="doctor-avatar">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+
+                                    <div>
+                                        <div class="doctor-name"
+                                             th:text="${r.doctorName}">
+                                            Doctor Name
+                                        </div>
+
+                                        <small th:text="${r.specialization}">
+                                            Specialization
+                                        </small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="appointment-date"
+                                      th:text="${r.date}">
+                                    Date
+                                </span>
+                            </td>
+
+                            <td th:text="${r.slot}">Time</td>
+
+                            <td>
+                                <span class="status-badge"
+                                      th:classappend="${r.badgeClass}"
+                                      th:text="${r.status}">
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(upcoming)}">
+                            <td colspan="4" class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="bi bi-calendar-x"></i>
+                                </div>
+
+                                <h6>No Upcoming Appointments</h6>
+
+                                <p>
+                                    You don't have any scheduled appointments.
+                                </p>
+
+                                <a th:href="@{/appointments/book}"
+                                   class="btn btn-primary-custom btn-sm">
+                                    Book Your First Appointment
+                                </a>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-modern">
-                <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
-                <tbody>
-                <tr th:each="r : ${upcoming}">
-                    <td><div class="fw-semibold" th:text="${r.doctorName}"></div>
-                        <div class="small text-muted" th:text="${r.specialization}"></div></td>
-                    <td th:text="${r.date}"></td>
-                    <td th:text="${r.slot}"></td>
-                    <td><span class="badge" th:classappend="${r.badgeClass}" th:text="${r.status}"></span></td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(upcoming)}">
-                    <td colspan="4" class="text-center text-muted py-4">No upcoming appointments. Book your first one!</td>
-                </tr>
-                </tbody>
-            </table>
+
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+
+            <div class="dashboard-panel quick-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h5>Quick Actions</h5>
+                        <p>Access your healthcare services</p>
+                    </div>
+                </div>
+
+                <div class="quick-action-list">
+
+                    <a th:href="@{/appointments/book}"
+                       class="quick-action">
+                        <div class="quick-icon quick-blue">
+                            <i class="bi bi-calendar-plus"></i>
+                        </div>
+
+                        <div>
+                            <h6>Book Appointment</h6>
+                            <small>Schedule a doctor visit</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right ms-auto"></i>
+                    </a>
+
+
+                    <a th:href="@{/appointments}"
+                       class="quick-action">
+                        <div class="quick-icon quick-purple">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <h6>My Appointments</h6>
+                            <small>Manage your bookings</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right ms-auto"></i>
+                    </a>
+
+
+                    <a th:href="@{/records}"
+                       class="quick-action">
+                        <div class="quick-icon quick-green">
+                            <i class="bi bi-folder2-open"></i>
+                        </div>
+
+                        <div>
+                            <h6>Health Records</h6>
+                            <small>View medical history</small>
+                        </div>
+
+                        <i class="bi bi-chevron-right ms-auto"></i>
+                    </a>
+
+                </div>
+
+                <div class="health-tip mt-4">
+                    <div class="tip-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <h6>Health Reminder</h6>
+
+                    <p>
+                        Regular health checkups help you stay informed
+                        about your health. Take care of yourself!
+                    </p>
+                </div>
+
+            </div>
+
         </div>
-    </div>
+
+    </section>
+
 </main>
+
 <footer th:replace="~{fragments :: footer}"></footer>
+
 </body>
 </html>
