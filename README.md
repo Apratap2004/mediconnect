@@ -79,10 +79,6 @@ Run the automatic tests with `.\mvnw test`.
 
 The included `Dockerfile` builds the app. It was deployed with a free PostgreSQL database on Neon and a Docker web service on Render. Never commit passwords: every secret above is set as an environment variable on the host.
 
-## Screenshots
-
-_Add 3 or 4 screenshots here (home page, patient dashboard, doctor schedule, admin dashboard)._
-
 ## My Contribution
 MediConnect started as a 4-member team project. I later extended and deployed it on my own.
 
