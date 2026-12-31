@@ -2,8 +2,7 @@
 
 A web-based healthcare management system where patients book doctor appointments and keep their reports in one place, doctors manage their schedule, and an administrator oversees users, inventory and statistics.
 
-> Team project and i happy to share i lead the project with the group of (4 members), built as a BCA minor project at Goel Institute of Higher Studies, Lucknow (University of Lucknow). This is a demo: it uses sample data and must not be used for real medical information.
-
+> BCA minor project at Goel Institute of Higher Studies, Lucknow (University of Lucknow). I led a team of 4 and later extended and deployed it on my own. This is a demo with sample data; do not use it for real medical information.
 **Live demo:** https://mediconnect-vqqp.onrender.com/
 
 ## Features
