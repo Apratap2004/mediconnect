@@ -91,6 +91,7 @@ MediConnect started as a 4-member team project. I later extended and deployed it
 - Prevented double bookings with a database unique index
 - Containerised the app with Docker
 - Deployed it on Render with a Neon PostgreSQL database
+- Added BCrypt password hashing, CSRF protection, login rate limiting and content-checked uploads
 
 ## Known limits and future scope
 
