@@ -85,6 +85,14 @@ The included `Dockerfile` builds the app. It was deployed with a free PostgreSQL
 _Add 3 or 4 screenshots here (home page, patient dashboard, doctor schedule, admin dashboard)._
 
 ## My contribution
+## My Contribution
+MediConnect started as a 4-member team project. I later extended and deployed it on my own.
+
+- Added JUnit tests
+- Prevented double bookings with a database unique index
+- Containerised the app with Docker
+- Deployed it on Render with a Neon PostgreSQL database
+- - Added BCrypt password hashing, CSRF protection, login rate limiting and content-checked uploads
 
 _Write 3 or 4 lines about the parts you built or worked on in the team._
 
